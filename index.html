@@ -75,7 +75,7 @@ document.getElementById('copyLink').addEventListener('click',async()=>{const lin
  catch(e){status(e.message||'Could not copy the PNG. Try a secure HTTPS connection.',true)}
 });
 function createPerkPng(chosen){
- const scale=2,width=1200,pad=56,gap=28,colW=(width-pad*2-gap)/2,headerH=178,innerPad=16,nameH=27,descLineH=19,cardGap=12;
+ const scale=2,width=1200,pad=56,gap=28,colW=(width-pad*2-gap)/2,headerH=178,innerPad=16,nameH=40,descLineH=19,cardGap=12;
  const ctx=document.createElement('canvas').getContext('2d');ctx.font='14px system-ui,Segoe UI,sans-serif';
  const cards=chosen.map(perk=>{const words=(descriptions[perk.name]||'').split(/\s+/);const lines=[];let line='';for(const word of words){const next=line?line+' '+word:word;if(ctx.measureText(next).width>colW-innerPad*2&&line){lines.push(line);line=word}else line=next}if(line)lines.push(line);return{perk,lines,height:innerPad+nameH+lines.length*descLineH+innerPad}});
  const rows=Math.ceil(cards.length/2),rowHeights=Array.from({length:rows},(_,row)=>Math.max(...cards.slice(row*2,row*2+2).map(card=>card.height))),rowY=[];let contentH=0;rowHeights.forEach((h,i)=>{rowY[i]=contentH;contentH+=h+(i<rowHeights.length-1?cardGap:0)});
