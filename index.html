@@ -52,7 +52,7 @@ function draw(){const conflictArea=document.getElementById('conflictArea'),confl
  document.getElementById('selectedEmpty').classList.toggle('hidden',chosen.length>0);
  for(const type of ['green','red']){
   const container=document.getElementById(type==='green'?'greens':'reds');container.replaceChildren();
-  for(const p of all.filter(p=>p.type===type&&!selected.has(p.type+':'+p.name)))container.append(makePerk(p));
+  const available=all.filter(p=>p.type===type&&!selected.has(p.type+':'+p.name));const viable=available.filter(p=>!(exclusions[...selected].flatMap(id=>{const name=id.slice(id.indexOf(':')+1);return exclusions[name]||[]}).includes(p.name)));const disabled=available.filter(p=>!viable.includes(p));for(const p of [...viable,...disabled])container.append(makePerk(p));
  }
  update();
 }
